@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayyappa Home Appliances</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172b45}
+header{background:#102b49;color:white;padding:22px;text-align:center}
+header span{color:#f6bd55}
+.hero{background:linear-gradient(120deg,#102b49,#27658b);color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:36px}
+.hero p{font-size:18px}
+button{background:#f6bd55;border:0;padding:12px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:25px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001;padding:16px}
+.photo{background:#eaf0f5;height:140px;display:grid;place-items:center;font-size:55px}
+.price{font-size:22px;font-weight:bold}
+.old{text-decoration:line-through;color:#888;font-size:14px}
+.discount{color:green;font-weight:bold}
+.order{display:block;text-align:center;background:#16834c;color:white;text-decoration:none;padding:12px;border-radius:7px;margin-top:12px}
+footer{background:#102b49;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h2>AYYAPPA <span>HOME APPLIANCES</span></h2>
+</header>
+<section class="hero">
+<h1>Welcome to Ayyappa Home Appliances</h1>
+<p>Everything Your Home Needs, At Prices You'll Love.</p>
+<a href="#products"><button>Explore Products</button></a>
+</section>
+<main id="products">
+<h2>Our Products</h2>
+<p>Home and kitchen essentials at great prices.</p>
+<input id="search" placeholder="Search products...">
+<div class="categories" id="categories"></div>
+<div class="products" id="productList"></div>
+</main>
+<footer>
+<h2>Ayyappa Home Appliances</h2>
+<p>Home essentials at great prices.</p>
+<p>© 2026 Ayyappa Home Appliances</p>
+</footer>
+<script>
+const products=[
+{name:"Cookware Set",category:"Cookware",price:1799,mrp:2499,emoji:"🍳"},
+{name:"Storage Containers",category:"Storage",price:499,mrp:699,emoji:"🥡"},
+{name:"Electric Kettle",category:"Appliances",price:899,mrp:1199,emoji:"☕"},
+{name:"Dinner Set",category:"Dining",price:1299,mrp:1699,emoji:"🍽️"}
+];
+let selected="All";
+const categories=["All",...new Set(products.map(p=>p.category))];
+function showCategories(){
+document.getElementById("categories").innerHTML=categories.map(c=>
+`<button onclick="selected='${c}';showCategories();showProducts()">${c}</button>`
+).join("");
+}
+function showProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(search));
+document.getElementById("productList").innerHTML=filtered.map(p=>{
+const off=Math.round((p.mrp-p.price)/p.mrp*100);
+return `<div class="card">
+<div class="photo">${p.emoji}</div>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price.toLocaleString("en-IN")} <span class="old">₹${p.mrp.toLocaleString("en-IN")}</span></div>
+<p class="discount">${off}% OFF</p>
+<a class="order" href="#contact" onclick="alert('WhatsApp ordering will be activated after setup.')">Enquire about product</a>
+</div>`;
+}).join("")||"<p>No products found.</p>";
+}
+document.getElementById("search").addEventListener("input",showProducts);
+showCategories();
+showProducts();
+</script>
+</body>
+</html>
