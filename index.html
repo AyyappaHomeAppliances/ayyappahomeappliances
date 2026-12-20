@@ -5,79 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ayyappa Home Appliances</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172b45}
-header{background:#102b49;color:white;padding:22px;text-align:center}
-header span{color:#f6bd55}
-.hero{background:linear-gradient(120deg,#102b49,#27658b);color:white;text-align:center;padding:65px 15px}
-.hero h1{font-size:36px}
-.hero p{font-size:18px}
-button{background:#f6bd55;border:0;padding:12px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
-main{max-width:1100px;margin:auto;padding:25px}
-input{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001;padding:16px}
-.photo{background:#eaf0f5;height:140px;display:grid;place-items:center;font-size:55px}
-.price{font-size:22px;font-weight:bold}
-.old{text-decoration:line-through;color:#888;font-size:14px}
-.discount{color:green;font-weight:bold}
-.order{display:block;text-align:center;background:#16834c;color:white;text-decoration:none;padding:12px;border-radius:7px;margin-top:12px}
-footer{background:#102b49;color:white;text-align:center;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
+header{background:#123d75;color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header h1{font-size:25px}
+header p{font-size:13px;margin-top:6px;color:#dceaff}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#123d75,#2476bd);color:white}
+.hero h2{font-size:36px;margin-bottom:15px}
+.hero p{font-size:17px;margin-bottom:22px}
+.hero a{display:inline-block;background:#ffc83d;color:#17243b;padding:13px 24px;border-radius:7px;text-decoration:none;font-weight:bold}
+section{padding:45px 7%}
+h2.section-title{text-align:center;margin-bottom:12px;color:#123d75}
+.sub{text-align:center;color:#68758a;margin-bottom:25px}
+.search{display:block;width:100%;max-width:600px;margin:20px auto;padding:13px;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+.filters{text-align:center;margin-bottom:25px}
+.filters button{border:0;background:#e6edf7;color:#123d75;padding:10px 17px;margin:4px;border-radius:6px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#ffc83d}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 14px #00000012}
+.photo{height:135px;background:#eaf1fa;border-radius:9px;display:grid;place-items:center;font-size:55px}
+.card h3{margin:15px 0 8px}
+.card p{color:#64748b;font-size:14px}
+.price{font-size:19px;font-weight:bold;color:#123d75;margin:13px 0}
+.card a{display:block;text-align:center;background:#168b62;color:white;padding:11px;border-radius:6px;text-decoration:none;font-weight:bold}
+.note{text-align:center;margin-top:22px;color:#758197;font-size:13px}
+.about{text-align:center;background:white;line-height:1.8}
+.contact{text-align:center;background:#eaf1fa;line-height:2}
+.contact a{color:#123d75;font-weight:bold}
+footer{background:#123d75;color:white;text-align:center;padding:25px;line-height:1.8}
 </style>
 </head>
 <body>
+
 <header>
-<h2>AYYAPPA <span>HOME APPLIANCES</span></h2>
+<div>
+<h1>Ayyappa Home Appliances</h1>
+<p>Home & Kitchen Essentials</p>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
-<section class="hero">
-<h1>Welcome to Ayyappa Home Appliances</h1>
-<p>Everything Your Home Needs, At Prices You'll Love.</p>
-<a href="#products"><button>Explore Products</button></a>
-</section>
-<main id="products">
-<h2>Our Products</h2>
-<p>Home and kitchen essentials at great prices.</p>
-<input id="search" placeholder="Search products...">
-<div class="categories" id="categories"></div>
+
+<div class="hero" id="home">
+<h2>Welcome to Ayyappa Home Appliances</h2>
+<p>Your destination for home and kitchen essentials.</p>
+<a href="#products">Explore Products</a>
+</div>
+
+<section id="products">
+<h2 class="section-title">Our Products</h2>
+<p class="sub">Explore our home and kitchen collections.</p>
+
+<input class="search" id="search" placeholder="Search products..." oninput="filterProducts()">
+
+<div class="filters">
+<button class="active" onclick="setCategory('All',this)">All</button>
+<button onclick="setCategory('Cookware',this)">Cookware</button>
+<button onclick="setCategory('Storage',this)">Storage</button>
+<button onclick="setCategory('Appliances',this)">Appliances</button>
+<button onclick="setCategory('Dining',this)">Dining</button>
+</div>
+
 <div class="products" id="productList"></div>
-</main>
+<p class="note">Demo products and prices are for display only. Actual stock and prices will be updated.</p>
+</section>
+
+<section class="about" id="about">
+<h2 class="section-title">About Us</h2>
+<p>Welcome to Ayyappa Home Appliances.</p>
+<p>We aim to make your home shopping experience simple and convenient.</p>
+<p>Visit us at Old Safilguda, Secunderabad, Telangana.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p><b>Ayyappa Home Appliances</b></p>
+<p>Old Safilguda, Secunderabad, Telangana</p>
+<p>WhatsApp enquiries will be available soon.</p>
+</section>
+
 <footer>
-<h2>Ayyappa Home Appliances</h2>
+<h3>Ayyappa Home Appliances</h3>
 <p>Home essentials at great prices.</p>
 <p>© 2026 Ayyappa Home Appliances</p>
 </footer>
+
 <script>
 const products=[
-{name:"Cookware Set",category:"Cookware",price:1799,mrp:2499,emoji:"🍳"},
-{name:"Storage Containers",category:"Storage",price:499,mrp:699,emoji:"🥡"},
-{name:"Electric Kettle",category:"Appliances",price:899,mrp:1199,emoji:"☕"},
-{name:"Dinner Set",category:"Dining",price:1299,mrp:1699,emoji:"🍽️"}
+{name:"Cookware Set",category:"Cookware",price:"₹1,799",icon:"🍳"},
+{name:"Storage Containers",category:"Storage",price:"₹499",icon:"🥡"},
+{name:"Electric Kettle",category:"Appliances",price:"₹899",icon:"☕"},
+{name:"Dinner Set",category:"Dining",price:"₹1,299",icon:"🍽️"},
+{name:"Kitchen Organizer",category:"Storage",price:"₹399",icon:"🧺"},
+{name:"Cooking Pan",category:"Cookware",price:"₹699",icon:"🥘"},
+{name:"Mixer Grinder",category:"Appliances",price:"₹1,999",icon:"⚡"},
+{name:"Serving Bowl Set",category:"Dining",price:"₹599",icon:"🥣"}
 ];
-let selected="All";
-const categories=["All",...new Set(products.map(p=>p.category))];
-function showCategories(){
-document.getElementById("categories").innerHTML=categories.map(c=>
-`<button onclick="selected='${c}';showCategories();showProducts()">${c}</button>`
-).join("");
-}
-function showProducts(){
+
+let category="All";
+
+function displayProducts(){
 const search=document.getElementById("search").value.toLowerCase();
-const filtered=products.filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(search));
-document.getElementById("productList").innerHTML=filtered.map(p=>{
-const off=Math.round((p.mrp-p.price)/p.mrp*100);
-return `<div class="card">
-<div class="photo">${p.emoji}</div>
+const list=products.filter(p=>
+(category==="All"||p.category===category)&&
+p.name.toLowerCase().includes(search)
+);
+document.getElementById("productList").innerHTML=list.length?
+list.map(p=>`
+<div class="card">
+<div class="photo">${p.icon}</div>
 <h3>${p.name}</h3>
-<div class="price">₹${p.price.toLocaleString("en-IN")} <span class="old">₹${p.mrp.toLocaleString("en-IN")}</span></div>
-<p class="discount">${off}% OFF</p>
-<a class="order" href="#contact" onclick="alert('WhatsApp ordering will be activated after setup.')">Enquire about product</a>
-</div>`;
-}).join("")||"<p>No products found.</p>";
+<p>${p.category}</p>
+<div class="price">${p.price}</div>
+<a href="#contact">Enquire about product</a>
+</div>`).join(""):"<p>No products found.</p>";
 }
-document.getElementById("search").addEventListener("input",showProducts);
-showCategories();
-showProducts();
+
+function setCategory(value,button){
+category=value;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+displayProducts();
+}
+
+function filterProducts(){displayProducts();}
+displayProducts();
 </script>
+
 </body>
 </html>
