@@ -127,7 +127,10 @@ list.map(p=>`
 <h3>${p.name}</h3>
 <p>${p.category}</p>
 <div class="price">${p.price}</div>
-<a href="#contact">Enquire about product</a>
+<a href="https://wa.me/919010143888?text=I%20am%20interested%20in%20${encodeURIComponent(p.name)}"
+target="_blank">
+Enquire on WhatsApp
+</a>
 </div>`).join(""):"<p>No products found.</p>";
 }
 
